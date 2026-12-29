@@ -20,7 +20,6 @@ export async function GET(request: NextRequest) {
         }
 
         const decoded = jwt.verify(token, secret);
-        // console.log(decoded, 'decoded');
 
         if (typeof decoded === 'string' || !decoded.id) {
             return NextResponse.json(

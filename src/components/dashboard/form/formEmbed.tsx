@@ -263,23 +263,7 @@ export default function FormEmbed({ open, form, onClose }: FormEmbedProps) {
                                     <code>{snippet}</code>
                                 </pre>
                             </div>
-                            <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/60 p-3 dark:border-amber-500/20 dark:bg-amber-500/5">
-                                <LuInfo className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-                                <p className="text-xs text-amber-800 dark:text-amber-300">
-                                    This snippet is a preparation for the upcoming
-                                    widget implementation. The{' '}
-                                    <code className="font-mono">widget.js</code> file
-                                    is not yet available on{' '}
-                                    <span className="font-mono break-all">
-                                        {appUrl}
-                                    </span>
-                                    , so the embed will not load a chatbot until that
-                                    script is implemented and publicly accessible.
-                                    {isLocalhost
-                                        ? ' The configured URL points to localhost and is intended for development only.'
-                                        : ''}
-                                </p>
-                            </div>
+
                             <div className="flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400">
                                 <LuGlobe className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                                 <span>

@@ -570,7 +570,6 @@ export default function NewFormPage() {
 
         try {
             const data = await formSubmission(submissionData, userId);
-            console.log(data, 'data');
 
             if (data.success) {
                 router.push('/dashboard/forms');
@@ -581,8 +580,6 @@ export default function NewFormPage() {
             console.error('Failed to create form:', error);
             toast.error(`'Failed to create form:', ${error}`);
         }
-
-        console.log(userId, submissionData);
     };
 
     if (step === "details") {

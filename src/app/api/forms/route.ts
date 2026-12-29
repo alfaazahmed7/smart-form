@@ -8,7 +8,6 @@ export async function POST(request: Request) {
 
     try {
         const { title, description, questions, settings, userId } = await request.json();
-        console.log(title, description, questions, settings, userId, 'all the data');
 
         await client.query("BEGIN");
 

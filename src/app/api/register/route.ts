@@ -14,7 +14,6 @@ const generateToken = (id: string) => {
 export async function POST(request: Request) {
     try {
         const { name, email, password } = await request.json();
-        console.log(name, email, password, 'data');
 
         if (!name || !email || !password) {
             return NextResponse.json(
@@ -24,7 +23,6 @@ export async function POST(request: Request) {
         }
 
         const passwordHash = await bcrypt.hash(password, 12);
-        console.log(passwordHash, 'passwordHash');
 
         const result = await pool.query(
             `INSERT INTO users (name, email, password_hash)
