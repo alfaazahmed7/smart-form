@@ -1,6 +1,6 @@
 export default function Loading() {
     return (
-        <div className="space-y-6">
+        <div className="max-w-[1200px] mx-auto space-y-6">
             <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-2">
                     <div className="h-8 w-32 animate-pulse rounded-lg bg-gray-200 dark:bg-gray-800 sm:h-9" />

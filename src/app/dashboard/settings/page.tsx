@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const DashboardSettingsPage = () => {
     return (
-        <div className="space-y-6 sm:space-y-8">
+        <div className="max-w-[1200px] mx-auto space-y-6 sm:space-y-8">
             <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h1 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-white">

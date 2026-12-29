@@ -106,7 +106,6 @@ export default function FormsTable({ forms }: FormsTableProps) {
 
     const handleFormDelete = async (id: string) => {
         const form = await deleteForm(id);
-        console.log(form, 'form');
         if (form.success) {
             toast.success('Form deleted successfully');
             router.refresh();

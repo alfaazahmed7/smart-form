@@ -124,8 +124,8 @@ function SegmentedControl<T extends string>({
                         aria-checked={selected}
                         onClick={() => onChange(option)}
                         className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${selected
-                                ? "bg-indigo-600 text-white shadow-sm dark:bg-indigo-500"
-                                : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+                            ? "bg-indigo-600 text-white shadow-sm dark:bg-indigo-500"
+                            : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                             } cursor-pointer`}
                     >
                         {option}
@@ -313,7 +313,7 @@ export default function ChatbotSettings({ settings, onChange }: ChatbotSettingsP
                                 onChange={(e) =>
                                     onChange({ themeColor: e.target.value })
                                 }
-className={inputClass + " min-w-0 flex-1 font-mono"}
+                                className={inputClass + " min-w-0 flex-1 font-mono"}
                                 placeholder="#6366F1"
                             />
                         </div>
@@ -325,8 +325,8 @@ className={inputClass + " min-w-0 flex-1 font-mono"}
                                     onClick={() => onChange({ themeColor: color })}
                                     aria-label={`Use ${color}`}
                                     className={`h-7 w-7 rounded-full border-2 transition hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${settings.themeColor.toLowerCase() === color.toLowerCase()
-                                            ? "border-indigo-500 scale-110"
-                                            : "border-transparent"
+                                        ? "border-indigo-500 scale-110"
+                                        : "border-transparent"
                                         } cursor-pointer`}
                                     style={{ backgroundColor: color }}
                                 />
@@ -472,8 +472,8 @@ className={inputClass + " min-w-0 flex-1 font-mono"}
                     <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900/40">
                         <div
                             className={`flex ${settings.chatbotPosition === "Bottom left"
-                                    ? "justify-start"
-                                    : "justify-end"
+                                ? "justify-start"
+                                : "justify-end"
                                 }`}
                         >
                             <div className="w-full max-w-xs space-y-2">
@@ -506,8 +506,8 @@ className={inputClass + " min-w-0 flex-1 font-mono"}
                                 </div>
                                 <div
                                     className={`flex ${settings.chatbotPosition === "Bottom left"
-                                            ? "justify-start"
-                                            : "justify-end"
+                                        ? "justify-start"
+                                        : "justify-end"
                                         }`}
                                 >
                                     <button

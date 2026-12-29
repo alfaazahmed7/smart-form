@@ -24,7 +24,7 @@ const DashboardFormsPage = async () => {
     }));
 
     return (
-        <div className="space-y-6">
+        <div className="max-w-[1200px] mx-auto space-y-6">
             <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                     <h1 className="text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl dark:text-white">

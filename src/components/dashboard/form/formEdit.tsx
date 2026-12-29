@@ -16,7 +16,7 @@ import {
     sortableKeyboardCoordinates,
     verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { LuEye, LuPencil, LuTrash2, LuX, LuCheck, LuSettings, LuPlus, LuArrowLeft } from "react-icons/lu";
+import { LuEye, LuPencil, LuTrash2, LuX, LuCheck, LuSettings, LuPlus, LuArrowLeft, LuLoader } from "react-icons/lu";
 import { type FormDetails } from "./formDetailsView";
 import ChatbotSettings, {
     DEFAULT_CHATBOT_SETTINGS,
@@ -91,6 +91,7 @@ export default function FormEdit({ form, onClose }: FormEditProps) {
     const [activeTab, setActiveTab] = useState<"questions" | "preview" | "chatbot">(
         "questions"
     );
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const tabContainerRef = useRef<HTMLDivElement>(null);
     const tabScrollRef = useRef<HTMLDivElement>(null);
     const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -202,14 +203,25 @@ export default function FormEdit({ form, onClose }: FormEditProps) {
     };
 
     const handleSaveChanges = async () => {
+        if (isSubmitting) return;
+
+        setIsSubmitting(true);
+
         try {
             const data = await updateForm(form.id, submissionData);
-            if (data.success) {
-                toast.success(`Form updated successfully`);
+
+            if (data?.success !== true) {
+                throw new Error(data?.message || "Failed to update form.");
             }
+
+            toast.success("Form updated successfully");
+            onClose();
         }
         catch (error) {
-            toast.error(`Form update failed`);
+            toast.error("Form update failed");
+        }
+        finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -251,41 +263,41 @@ export default function FormEdit({ form, onClose }: FormEditProps) {
                     ref={tabScrollRef}
                     className="mb-6 w-full max-w-full overflow-x-auto overscroll-x-contain rounded-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
-                <div
-                    ref={tabContainerRef}
-                    className="relative inline-flex min-w-full items-center gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800/60"
-                    role="tablist"
-                    aria-label="Form builder sections"
-                >
-                    <span
-                        aria-hidden="true"
-                        className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm transition-all duration-300 dark:bg-gray-900"
-                        style={{ left: indicator.left, width: indicator.width }}
-                    />
-                    {tabs.map((tab, index) => {
-                        const Icon = tab.icon;
-                        const isActive = tab.id === activeTab;
-                        return (
-                            <button
-                                key={tab.id}
-                                ref={(el) => {
-                                    tabRefs.current[index] = el;
-                                }}
-                                type="button"
-                                role="tab"
-                                aria-selected={isActive}
-                                onClick={() => setActiveTab(tab.id)}
-                                className={`relative z-10 inline-flex flex-1 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
-                                    ? "text-indigo-700 dark:text-indigo-300"
-                                    : "text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
-                                    } cursor-pointer`}
-                            >
-                                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                                {tab.label}
-                            </button>
-                        );
-                    })}
-                </div>
+                    <div
+                        ref={tabContainerRef}
+                        className="relative inline-flex min-w-full items-center gap-1 rounded-xl bg-gray-100 p-1 dark:bg-gray-800/60"
+                        role="tablist"
+                        aria-label="Form builder sections"
+                    >
+                        <span
+                            aria-hidden="true"
+                            className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm transition-all duration-300 dark:bg-gray-900"
+                            style={{ left: indicator.left, width: indicator.width }}
+                        />
+                        {tabs.map((tab, index) => {
+                            const Icon = tab.icon;
+                            const isActive = tab.id === activeTab;
+                            return (
+                                <button
+                                    key={tab.id}
+                                    ref={(el) => {
+                                        tabRefs.current[index] = el;
+                                    }}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={isActive}
+                                    onClick={() => setActiveTab(tab.id)}
+                                    className={`relative z-10 inline-flex flex-1 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
+                                        ? "text-indigo-700 dark:text-indigo-300"
+                                        : "text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
+                                        } cursor-pointer`}
+                                >
+                                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                                    {tab.label}
+                                </button>
+                            );
+                        })}
+                    </div>
                 </div>
 
                 {activeTab === "questions" ? (
@@ -395,10 +407,21 @@ export default function FormEdit({ form, onClose }: FormEditProps) {
                 <button
                     type="button"
                     onClick={handleSaveChanges}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-indigo-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:ring-offset-[#0F172A] cursor-pointer"
+                    disabled={isSubmitting}
+                    aria-busy={isSubmitting}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-indigo-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:ring-offset-[#0F172A] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-indigo-600 disabled:hover:shadow-sm cursor-pointer"
                 >
-                    <LuCheck className="h-4 w-4" aria-hidden="true" />
-                    Save Changes
+                    {isSubmitting ? (
+                        <>
+                            <LuLoader className="h-4 w-4 animate-spin" aria-hidden="true" />
+                            Submitting...
+                        </>
+                    ) : (
+                        <>
+                            <LuCheck className="h-4 w-4" aria-hidden="true" />
+                            Save Changes
+                        </>
+                    )}
                 </button>
             </div>
         </div>

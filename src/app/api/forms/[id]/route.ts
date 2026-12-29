@@ -13,10 +13,7 @@ export async function GET(
     await connection();
     try {
         const { id } = await params;
-
-        // Replace this with your existing verified user ID.
         const userId = await CurrentUserDecodedId();
-        console.log(userId, 'userId');
 
         const formResult = await pool.query(
             `SELECT id, title, description, status, public_id, created_at, updated_at
@@ -73,9 +70,7 @@ export async function PUT(
 
     try {
         const { id } = await params;
-
         const userId = await CurrentUserDecodedId();
-        console.log(userId, 'userId');
 
         const { title, description, questions, settings } =
             await request.json();
@@ -230,9 +225,7 @@ export async function DELETE(
 ) {
     try {
         const { id } = await params;
-
         const userId = await CurrentUserDecodedId();
-        console.log(userId, 'userId');
 
         const result = await pool.query(
             `DELETE FROM forms

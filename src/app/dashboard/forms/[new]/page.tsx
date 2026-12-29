@@ -492,6 +492,7 @@ export default function NewFormPage() {
             scroll.scrollBy({ left: bRect.right - sRect.right + 8, behavior: "smooth" });
         }
     }, [activeIndex]);
+    
     const handleCreateForm = () => {
         if (!formTitle.trim()) {
             setTitleError("Form title is required.");
@@ -660,7 +661,7 @@ export default function NewFormPage() {
 
 
     return (
-        <div className="space-y-6">
+        <div className="max-w-[1200px] mx-auto space-y-6">
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                     <h1 className="truncate text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
@@ -678,13 +679,13 @@ export default function NewFormPage() {
                 ref={(el) => {
                     tabScrollRef.current = el;
                 }}
-                className="mx-auto w-full max-w-full overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="max-w-3xl mx-auto overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
                 <div
                     ref={(el) => {
                         tabContainerRef.current = el;
                     }}
-                    className="relative mx-auto flex w-fit min-w-full items-center gap-0.5 rounded-2xl bg-gray-100/80 px-1 py-1.5 dark:bg-gray-800/60"
+                    className="relative mx-auto flex w-fit min-w-full items-center justify-center gap-4 rounded-2xl bg-gray-100/80 px-1 py-1.5 dark:bg-gray-800/60"
                     role="tablist"
                     aria-label="Form builder sections"
                 >
